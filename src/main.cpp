@@ -71,7 +71,11 @@ struct GoIndicatorPauseLayer final : geode::Modify<GoIndicatorPauseLayer, PauseL
         auto pl = PlayLayer::get();
         if (!pl || pl->m_level->isPlatformer()) return;
 
-        auto menu = this->getChildByID("right-button-menu");
+        // 2.2091: pause menus moved under "main-layer"
+        CCNode* menu = nullptr;
+        if (auto main = this->getChildByID("main-layer")) menu = main->getChildByID("right-button-menu");
+        if (!menu) menu = this->getChildByIDRecursive("right-button-menu");
+        if (!menu) return;
         auto btnSprite = geode::CircleButtonSprite::createWithSprite("button-icon.png"_spr, 1.f,
             geode::CircleBaseColor::Green, geode::CircleBaseSize::Tiny
         );
